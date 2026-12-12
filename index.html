@@ -8,12 +8,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400;1,9..40,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-<body>
+<body class="theme-dark">
   <main class="page">
     <header class="header">
-      <h1>Expense Tracker</h1>
-      <p class="header-subtitle">Track your spending, stay on budget</p>
+      <div class="header-top">
+        <div>
+          <h1>Expense Tracker</h1>
+          <p class="header-subtitle">Track your spending, stay on budget</p>
+        </div>
+        <button type="button" id="theme-toggle" class="btn theme-btn" aria-label="Toggle dark mode">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <section class="add-expense">
@@ -39,7 +49,6 @@
             </select>
           </div>
         </div>
-
         <button type="submit" class="btn btn-primary">Add Expense</button>
       </form>
     </section>
@@ -47,7 +56,7 @@
     <section class="summary">
       <div class="summary-grid">
         <div class="summary-card income-card">
-  <div class="budget-warning" id="budget-warning" style="display:none; font-size: 0.75rem; color: var(--danger); margin-top: 0.25rem;">⚠️ Budget exceeded</div>
+          <div class="budget-warning" id="budget-warning" style="display:none; font-size: 0.75rem; color: var(--danger); margin-top: 0.25rem;">⚠️ Budget exceeded</div>
           <div class="summary-value" id="total-income">$0.00</div>
           <div class="summary-label">Total Spent</div>
         </div>
@@ -60,9 +69,57 @@
 
     <section class="expenses-list">
       <div class="expenses-header">
+        <h2 class="section-title">Recent Expenses</h2>
+        <div class="filter-controls">
+          <input type="search" id="search-input" placeholder="Search expenses...">
+          <label for="filter-category">Filter by:</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+            <option value="food">Food & Dining</option>
+            <option value="transport">Transport</option>
+            <option value="shopping">Shopping</option>
+            <option value="bills">Bills & Utilities</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chart-controls">
+        <label>View:</label>
+        <select id="chart-type">
+          <option value="monthly">Monthly Trend</option>
+          <option value="yearly">Yearly Trend</option>
+        </select>
+      </div>
+
+      <div class="chart-container" id="chart-container" style="height: 280px; margin-bottom: 1rem;">
+        <canvas id="expense-chart"></canvas>
+      </div>
+
+      <div class="category-summary" id="category-summary" style="margin-top: 1.5rem;">
+        <h4>Spending by Category</h4>
+        <div class="category-bars"></div>
+      </div>
+
+      <div class="list-actions">
+        <button type="button" id="clear-all" class="btn btn-danger">Clear All Expenses</button>
+        <button type="button" id="export-csv" class="btn btn-secondary">Export CSV</button>
+      </div>
+
+      <div class="expenses-empty" id="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M21 2l-2 2m4.917-4.917l2 2m5.833 5.833l2 2m1.75-1.75l2 2M7.082 7.082l-1.414-1.414M9.196 9.196l-1.414-1.414M11.31 11.31l-1.414-1.414M13.434 13.434l-1.414-1.414M15.558 15.558l-1.414-1.414M17.682 17.682l-1.414-1.414M11 15l1.414-1.414M9 13l1.414-1.414M7 11l1.414-1.414"/>
+        </svg>
+        <p>No expenses yet. Add one above to get started.</p>
+      </div>
+
+      <ul class="expenses-list-items" id="expenses-list"></ul>
+    </section>
+  </main>
+
   <div class="edit-overlay" id="edit-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; display:flex; align-items:center; justify-content:center;">
-    <div class="edit-modal" style="background:var(--card); padding:1.5rem; border-radius:12px; width:90%; max-width:400px; border:1px solid var(--border);">
-      <h3 style="margin:0 0 1rem; font-size:1.1rem; color:var(--fg);">Edit Expense</h3>
+    <div class="edit-modal">
+      <h3>Edit Expense</h3>
       <div class="form-group">
         <label style="font-size:0.85rem; color:var(--muted);">Amount ($)</label>
         <input type="number" id="edit-amount" step="0.01" min="0" style="width:100%; padding:0.75rem; border:1px solid var(--border); border-radius:8px;">
@@ -81,35 +138,6 @@
       </div>
     </div>
   </div>
-        <h2 class="section-title">Recent Expenses</h2>
-        <div class="filter-controls">
-          <input type="search" id="search-input" placeholder="Search expenses...">
-          <label for="filter-category">Filter by:</label>
-          <select id="filter-category">
-            <option value="all">All Categories</option>
-            <option value="food">Food & Dining</option>
-            <option value="transport">Transport</option>
-            <option value="shopping">Shopping</option>
-            <option value="bills">Bills & Utilities</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-      </div>
-      <div class="list-actions">
-        <button type="button" id="clear-all" class="btn btn-danger">Clear All Expenses</button>
-        <button type="button" id="edit-expense" class="btn btn-edit" style="display:none;">Edit</button>
-      </div>
-      <div class="category-summary" id="category-summary" style="display:none; margin-top: 1.5rem;"><h4>Spending by Category</h4><div class="category-bars"></div></div>
-<div class="expenses-empty" id="empty-state">
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <path d="M21 2l-2 2m4.917-4.917l2 2m5.833 5.833l2 2m1.75-1.75l2 2M7.082 7.082l-1.414-1.414M9.196 9.196l-1.414-1.414M11.31 11.31l-1.414-1.414M13.434 13.434l-1.414-1.414M15.558 15.558l-1.414-1.414M17.682 17.682l-1.414-1.414M11 15l1.414-1.414M9 13l1.414-1.414M7 11l1.414-1.414"/>
-        </svg>
-        <p>No expenses yet. Add one above to get started.</p>
-      </div>
-      <div class="category-summary" id="category-summary" style="display:none; margin-top: 1.5rem;"></div>
-<ul class="expenses-list-items" id="expenses-list"></ul>
-    </section>
-  </main>
 
   <script src="script.js"></script>
 </body>
