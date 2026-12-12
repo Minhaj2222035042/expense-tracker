@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400;1,9..40,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Expense Tracker</h1>
+      <p class="header-subtitle">Track your spending, stay on budget</p>
+    </header>
+
+    <section class="add-expense">
+      <form id="expense-form" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="expense-amount">Amount ($)</label>
+            <input type="number" id="expense-amount" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="expense-description">Description</label>
+            <input type="text" id="expense-description" placeholder="e.g. Coffee shop" required>
+          </div>
+          <div class="form-group">
+            <label for="expense-category">Category</label>
+            <select id="expense-category" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="food">Food & Dining</option>
+              <option value="transport">Transport</option>
+              <option value="shopping">Shopping</option>
+              <option value="bills">Bills & Utilities</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Expense</button>
+      </form>
+    </section>
+
+    <section class="summary">
+      <div class="summary-grid">
+        <div class="summary-card income-card">
+          <div class="summary-value" id="total-income">$0.00</div>
+          <div class="summary-label">Total Spent</div>
+        </div>
+        <div class="summary-card balance-card">
+          <div class="summary-value" id="net-balance">$0.00</div>
+          <div class="summary-label">Balance</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="expenses-list">
+      <h2 class="section-title">Recent Expenses</h2>
+      <div class="expenses-empty" id="empty-state">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M21 2l-2 2m4.917-4.917l2 2m5.833 5.833l2 2m1.75-1.75l2 2M7.082 7.082l-1.414-1.414M9.196 9.196l-1.414-1.414M11.31 11.31l-1.414-1.414M13.434 13.434l-1.414-1.414M15.558 15.558l-1.414-1.414M17.682 17.682l-1.414-1.414M11 15l1.414-1.414M9 13l1.414-1.414M7 11l1.414-1.414"/>
+        </svg>
+        <p>No expenses yet. Add one above to get started.</p>
+      </div>
+      <ul class="expenses-list-items" id="expenses-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
