@@ -1,14 +1,17 @@
 const ExpenseTracker = (() => {
   let expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+  let currentFilter = 'all';
 
   const amountInput = document.getElementById('expense-amount');
   const descInput = document.getElementById('expense-description');
   const categorySelect = document.getElementById('expense-category');
+  const filterCategory = document.getElementById('filter-category');
   const form = document.getElementById('expense-form');
   const expensesList = document.getElementById('expenses-list');
   const emptyState = document.getElementById('empty-state');
   const totalIncomeEl = document.getElementById('total-income');
   const netBalanceEl = document.getElementById('net-balance');
+  const clearAllBtn = document.getElementById('clear-all');
 
   const categoryColors = {
     food: { bg: 'rgba(255, 107, 107, 0.15)', color: '#ff6b6b' },
@@ -19,7 +22,11 @@ const ExpenseTracker = (() => {
   };
 
   function renderExpenses() {
-    if (expenses.length === 0) {
+    const filtered = currentFilter === 'all'
+      ? expenses
+      : expenses.filter(e => e.category === currentFilter);
+
+    if (filtered.length === 0) {
       emptyState.style.display = 'block';
       expensesList.innerHTML = '';
       updateSummary();
@@ -27,15 +34,15 @@ const ExpenseTracker = (() => {
     }
 
     emptyState.style.display = 'none';
-    expensesList.innerHTML = expenses
+    expensesList.innerHTML = filtered
       .map((exp, i) => {
+        const realIndex = expenses.indexOf(exp);
         const catKey = exp.category.toLowerCase().replace(/\s+/g, '-');
         const colors = categoryColors[catKey] || categoryColors.other;
-        const isSpent = exp.amount < 0;
         return `
-          <li class="expense-item" data-index="${i}">
-            <span class="expense-amount ${isSpent ? 'spent' : 'received'}">
-              $${Math.abs(exp.amount).toFixed(2)}
+          <li class="expense-item" data-index="${realIndex}">
+            <span class="expense-amount spent">
+              -$${Math.abs(exp.amount).toFixed(2)}
             </span>
             <div class="expense-description">${exp.description}</div>
             <span class="expense-category category-${catKey}" style="background: ${colors.bg}; color: ${colors.color}">
@@ -43,7 +50,7 @@ const ExpenseTracker = (() => {
             </span>
             <button class="expense-delete" aria-label="Delete ${
               exp.description
-            }" data-index="${i}">×</button>
+            }" data-index="${realIndex}">×</button>
           </li>
         `;
       })
@@ -82,18 +89,9 @@ const ExpenseTracker = (() => {
   }
 
   function updateSummary() {
-    const totalSpent = expenses
-      .filter(e => e.amount < 0)
-      .reduce((sum, e) => sum + Math.abs(e.amount), 0);
-
-    const totalIncome = expenses
-      .filter(e => e.amount > 0)
-      .reduce((sum, e) => sum + e.amount, 0);
-
-    const netBalance = totalIncome - totalSpent;
-
-    totalIncomeEl.textContent = `$${totalIncome.toFixed(2)}`;
-    netBalanceEl.textContent = `$${netBalance.toFixed(2)}`;
+    const totalSpent = expenses.reduce((sum, e) => sum + e.amount, 0);
+    totalIncomeEl.textContent = `$${totalSpent.toFixed(2)}`;
+    netBalanceEl.textContent = expenses.length;
   }
 
   function save() {
@@ -111,6 +109,22 @@ const ExpenseTracker = (() => {
 
     addExpense(amount, description, category);
     form.reset();
+  });
+
+  // Filter by category
+  filterCategory.addEventListener('change', e => {
+    currentFilter = e.target.value;
+    renderExpenses();
+  });
+
+  // Clear all expenses
+  clearAllBtn.addEventListener('click', () => {
+    if (expenses.length === 0) return;
+    if (confirm('Delete all expenses? This cannot be undone.')) {
+      expenses = [];
+      save();
+      renderExpenses();
+    }
   });
 
   // Initial render

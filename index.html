@@ -51,14 +51,30 @@
           <div class="summary-label">Total Spent</div>
         </div>
         <div class="summary-card balance-card">
-          <div class="summary-value" id="net-balance">$0.00</div>
-          <div class="summary-label">Balance</div>
+          <div class="summary-value" id="net-balance">0</div>
+          <div class="summary-label">Total Items</div>
         </div>
       </div>
     </section>
 
     <section class="expenses-list">
-      <h2 class="section-title">Recent Expenses</h2>
+      <div class="expenses-header">
+        <h2 class="section-title">Recent Expenses</h2>
+        <div class="filter-controls">
+          <label for="filter-category">Filter by:</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+            <option value="food">Food & Dining</option>
+            <option value="transport">Transport</option>
+            <option value="shopping">Shopping</option>
+            <option value="bills">Bills & Utilities</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="clear-expenses">
+        <button type="button" id="clear-all" class="btn btn-danger">Clear All Expenses</button>
+      </div>
       <div class="expenses-empty" id="empty-state">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M21 2l-2 2m4.917-4.917l2 2m5.833 5.833l2 2m1.75-1.75l2 2M7.082 7.082l-1.414-1.414M9.196 9.196l-1.414-1.414M11.31 11.31l-1.414-1.414M13.434 13.434l-1.414-1.414M15.558 15.558l-1.414-1.414M17.682 17.682l-1.414-1.414M11 15l1.414-1.414M9 13l1.414-1.414M7 11l1.414-1.414"/>
