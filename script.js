@@ -1,17 +1,20 @@
 const ExpenseTracker = (() => {
   let expenses = JSON.parse(localStorage.getItem('expenses')) || [];
   let currentFilter = 'all';
+  let currentSearch = '';
 
   const amountInput = document.getElementById('expense-amount');
   const descInput = document.getElementById('expense-description');
   const categorySelect = document.getElementById('expense-category');
   const filterCategory = document.getElementById('filter-category');
+  const searchInput = document.getElementById('search-input');
   const form = document.getElementById('expense-form');
   const expensesList = document.getElementById('expenses-list');
   const emptyState = document.getElementById('empty-state');
   const totalIncomeEl = document.getElementById('total-income');
   const netBalanceEl = document.getElementById('net-balance');
   const clearAllBtn = document.getElementById('clear-all');
+  const exportCsvBtn = document.getElementById('export-csv');
 
   const categoryColors = {
     food: { bg: 'rgba(255, 107, 107, 0.15)', color: '#ff6b6b' },
@@ -22,9 +25,11 @@ const ExpenseTracker = (() => {
   };
 
   function renderExpenses() {
-    const filtered = currentFilter === 'all'
-      ? expenses
-      : expenses.filter(e => e.category === currentFilter);
+    const filtered = expenses.filter(e => {
+      const matchesCategory = currentFilter === 'all' || e.category === currentFilter;
+      const matchesSearch = e.description.toLowerCase().includes(currentSearch.toLowerCase());
+      return matchesCategory && matchesSearch;
+    });
 
     if (filtered.length === 0) {
       emptyState.style.display = 'block';
@@ -117,6 +122,12 @@ const ExpenseTracker = (() => {
     renderExpenses();
   });
 
+  // Search expenses
+  searchInput.addEventListener('input', e => {
+    currentSearch = e.target.value;
+    renderExpenses();
+  });
+
   // Clear all expenses
   clearAllBtn.addEventListener('click', () => {
     if (expenses.length === 0) return;
@@ -125,6 +136,28 @@ const ExpenseTracker = (() => {
       save();
       renderExpenses();
     }
+  });
+
+  // Export to CSV
+  exportCsvBtn.addEventListener('click', () => {
+    if (expenses.length === 0) {
+      alert('No expenses to export.');
+      return;
+    }
+    const header = 'Amount,Description,Category\n';
+    const rows = expenses.map(e =>
+      `$${e.amount.toFixed(2)},"${e.description.replace(/"/g, '""')}",${e.category}`
+    ).join('\n');
+    const csv = header + rows;
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `expenses-${new Date().toISOString().split('T')[0]}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   });
 
   // Initial render

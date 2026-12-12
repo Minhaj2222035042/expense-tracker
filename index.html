@@ -61,6 +61,7 @@
       <div class="expenses-header">
         <h2 class="section-title">Recent Expenses</h2>
         <div class="filter-controls">
+          <input type="search" id="search-input" placeholder="Search expenses...">
           <label for="filter-category">Filter by:</label>
           <select id="filter-category">
             <option value="all">All Categories</option>
@@ -72,8 +73,9 @@
           </select>
         </div>
       </div>
-      <div class="clear-expenses">
+      <div class="list-actions">
         <button type="button" id="clear-all" class="btn btn-danger">Clear All Expenses</button>
+        <button type="button" id="export-csv" class="btn btn-secondary">Export CSV</button>
       </div>
       <div class="expenses-empty" id="empty-state">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
