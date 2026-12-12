@@ -75,15 +75,17 @@
       </div>
       <div class="list-actions">
         <button type="button" id="clear-all" class="btn btn-danger">Clear All Expenses</button>
-        <button type="button" id="export-csv" class="btn btn-secondary">Export CSV</button>
+        <button type="button" id="edit-expense" class="btn btn-edit" style="display:none;">Edit</button>
       </div>
-      <div class="expenses-empty" id="empty-state">
+      <div class="category-summary" id="category-summary" style="display:none; margin-top: 1.5rem;"><h4>Spending by Category</h4><div class="category-bars"></div></div>
+<div class="expenses-empty" id="empty-state">
         <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
           <path d="M21 2l-2 2m4.917-4.917l2 2m5.833 5.833l2 2m1.75-1.75l2 2M7.082 7.082l-1.414-1.414M9.196 9.196l-1.414-1.414M11.31 11.31l-1.414-1.414M13.434 13.434l-1.414-1.414M15.558 15.558l-1.414-1.414M17.682 17.682l-1.414-1.414M11 15l1.414-1.414M9 13l1.414-1.414M7 11l1.414-1.414"/>
         </svg>
         <p>No expenses yet. Add one above to get started.</p>
       </div>
-      <ul class="expenses-list-items" id="expenses-list"></ul>
+      <div class="category-summary" id="category-summary" style="display:none; margin-top: 1.5rem;"></div>
+<ul class="expenses-list-items" id="expenses-list"></ul>
     </section>
   </main>
 

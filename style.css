@@ -173,6 +173,58 @@ h2,
   padding: 1.5rem;
 }
 
+.category-summary {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.category-summary h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.category-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.category-bar:last-child {
+  margin-bottom: 0;
+}
+
+.category-label {
+  font-size: 0.75rem;
+  min-width: 80px;
+  color: var(--muted);
+}
+
+.category-progress {
+  flex: 1;
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0 0.75rem;
+}
+
+.category-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.category-value {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .expenses-header {
   display: flex;
   justify-content: space-between;
@@ -237,6 +289,23 @@ h2,
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
+}
+
+.btn-edit {
+  background: var(--muted);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background: var(--fg);
 }
 
 .btn-secondary:hover {

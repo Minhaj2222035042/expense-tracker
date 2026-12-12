@@ -24,6 +24,17 @@ const ExpenseTracker = (() => {
     other: { bg: 'rgba(170, 170, 170, 0.15)', color: '#a0a0a0' }
   };
 
+  // Function to calculate category totals
+  function calculateCategoryTotals() {
+    const totals = {};
+    const allExpenses = currentFilter === 'all' ? expenses : expenses.filter(e => e.category === currentFilter);
+    allExpenses.forEach(e => {
+      const cat = e.category.toLowerCase();
+      totals[cat] = (totals[cat] || 0) + e.amount;
+    });
+    return totals;
+  }
+
   function renderExpenses() {
     const filtered = expenses.filter(e => {
       const matchesCategory = currentFilter === 'all' || e.category === currentFilter;
